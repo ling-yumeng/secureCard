@@ -1,3 +1,5 @@
+cmake_minimum_required(VERSION 4.2)
+
 add_library(getKey_keyPair SHARED getKey/keyPair.cpp)
 
 add_library(getKey_genRootKey getKey/genRootKey.cpp)
@@ -20,7 +22,7 @@ target_link_libraries(getKey PUBLIC getKey_genRootKey getKey_keyPair getKey_read
 
 add_library(exportKey_publicKey SHARED exportKey/publicKey.cpp)
 
-add_library(exportKey_getPubKey exportKey/getPubKey)
+add_library(exportKey_getPubKey exportKey/getPubKey.cpp)
 target_link_libraries(exportKey_getPubKey PUBLIC exportKey_publicKey getKey_callGenRootKey)
 
 add_executable(exportKey exportKey/main.cpp)
